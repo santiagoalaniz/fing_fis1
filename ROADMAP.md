@@ -1,5 +1,7 @@
 # Roadmap — Examen Física 1, Diciembre 2026
 
+> **Pospuesto (10/12):** Física 1 se rinde en **febrero 2027**. Este plan de diciembre queda suspendido después de la sesión 5. Hasta el 15/12 todo el tiempo va a Arqcom. Para febrero hay que rearmar el calendario con lo que falta (§10 práctica, §12, §11, §13) y la fecha del período de febrero.
+
 El plan sale del análisis de 32 exámenes (feb 2016 → feb 2026, ver [ANALISIS.md](ANALISIS.md)). Cada sesión estudia una sección del [MEGARESUMEN.md](MEGARESUMEN.md) y después resuelve ejercicios reales de ese tema. Va en orden de peso en el examen. No hay simulacros: todos los exámenes se usan como banco de práctica.
 
 ## Supuestos
@@ -8,7 +10,7 @@ El plan sale del análisis de 32 exámenes (feb 2016 → feb 2026, ver [ANALISIS
 - Presupuesto (desde el 25/11):
   - **lunes a viernes: 1–1,5 h, una materia por día**, alternando con Arqcom. Física tiene 7 días: 25/11, 27/11, 01/12, 03/12, 07/12, 09/12 y 11/12.
   - **sábados: 4–5 h, 2–2,5 h por materia.**
-  - **domingos: descanso** (desde el 29/11). Excepción: **dom 13/12, 2 h livianas de Física** (rehacer los ✗ y §14), sin Arqcom.
+  - **domingos: descanso** (desde el 29/11). Excepciones: **dom 06/12**, práctica del sáb 05/12 (el sábado se usó para las atrasadas: Física 5 y Arqcom 6), y **dom 13/12, 2 h livianas de Física** (rehacer los ✗ y §14), sin Arqcom.
 - **Entre semana, práctica corta (recuperar e intentar); los fines de semana, práctica larga.** Recuperar de memoria y espaciar rinde más que releer (Dunlosky 2013, Cepeda 2006).
   - Día de semana (📖): 10 min de recuperar de memoria la sesión anterior, 1 o 2 ejercicios de examen intentados **antes** de mirar la solución (guiado con Claude) y la sección del megaresumen solo para lo que no salió.
   - Fin de semana (⏱): 6 o 7 ejercicios de examen de lo visto en la semana, por tu cuenta y cronometrados, en 2 bloques de unos 70 min con pausa.
@@ -63,8 +65,8 @@ Código: `D22-6` = Diciembre 2022, ejercicio 6. `F` = febrero, `J` = julio, `D` 
 
 ### Semana del 30/11 — Dinámica del rígido
 - [ ] **4 · Mar 01/12 📖** · §9 + §10 I, Steiner, τ = Iα con eje fijo, rodadura en plano inclinado · J16-1, J17-2
-- [ ] **5 · Jue 03/12 📖** · §10 Rodadura con fuerza aplicada, poleas con inercia, paso de deslizar a rodar · D22-6, D17-7
-- [ ] **6 · Sáb 05/12 ⏱** · Práctica §4 y §9–10 · F24-4, D24-3 · D25-4, F20-6, J23-7, D24-9, F26-8
+- [ ] **5 · Sáb 05/12 📖** · §10 Rodadura con fuerza aplicada, poleas con inercia, paso de deslizar a rodar · D22-6, D17-7
+- [ ] **6 · Dom 06/12 ⏱** · Práctica §4 y §9–10 · F24-4, D24-3 · D25-4, F20-6, J23-7, D24-9, F26-8
 
 ### Semana del 07/12 — Equilibrio, momento angular, oscilaciones y cierre
 - [ ] **7 · Lun 07/12 📖** · §12 Equilibrio, reusa los torques de §10 · F26-5, D25-5

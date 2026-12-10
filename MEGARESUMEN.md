@@ -4,9 +4,10 @@ Este resumen tiene solo lo que hace falta para aprobar. Sale de 32 exámenes fin
 
 **Cómo leerlo.** Cada tema arranca desde cero:
 1. **La idea**, la intuición.
-2. **Un ejemplo resuelto** de un examen real, con la respuesta verificada contra la clave oficial.
-3. **Qué preguntan**, con las fórmulas, cómo se resuelve y las trampas.
-4. **Ejercicios para practicar.**
+2. **De dónde salen las fórmulas**, deducidas paso a paso desde lo básico (en §2–5 y §9–13; en §6–8 alcanza con la hoja de fórmulas).
+3. **Un ejemplo resuelto** de un examen real, con la respuesta verificada contra la clave oficial.
+4. **Qué preguntan**, con las fórmulas, cómo se resuelve y las trampas.
+5. **Ejercicios para practicar.**
 
 Las soluciones de 2017 a 2021 están en `examenes/resumen_examenes_resueltos_2017-2021.pdf`.
 
@@ -76,6 +77,25 @@ Las soluciones de 2017 a 2021 están en `examenes/resumen_examenes_resueltos_201
   - en $y$, MRUA con $a = -g$.
 - Todo problema de tiro se resuelve igual: escribir $x(t)$ e $y(t)$, traducir la condición del enunciado ("pasa por tal punto", "se encuentran") a ecuaciones y despejar.
 
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Qué son $v$ y $a$.** La velocidad dice cuánto cambia la posición por segundo ($v = dx/dt$). La aceleración dice cuánto cambia la velocidad por segundo ($a = dv/dt$).
+2. **Velocidad con $a$ constante.** Si cada segundo la velocidad sube $a$, después de $t$ segundos subió $at$:
+$$v = v_0 + at$$
+3. **Posición con $a$ constante.** Como $v$ crece en forma pareja (una recta), la velocidad promedio es el promedio entre la inicial y la final, $\tfrac{v_0 + v}{2}$. La distancia es promedio × tiempo:
+$$\Delta x = \frac{v_0 + (v_0 + at)}{2}\,t = v_0 t + \tfrac12 a t^2$$
+4. **La fórmula sin tiempo.** Despejo $t = (v - v_0)/a$ del paso 2 y lo meto en el paso 3. Después de simplificar queda:
+$$v^2 = v_0^2 + 2a\,\Delta x$$
+   Se usa cuando la letra no da ni pide el tiempo.
+5. **Tiro oblicuo = dos MRUA a la vez.** La gravedad tira solo para abajo, así que:
+   - en $x$ no hay aceleración: $x = v_0\cos\theta\,t$ (el coseno sale de proyectar $v_0$ sobre la horizontal);
+   - en $y$, $a = -g$: $y = v_0\sin\theta\,t - \tfrac12 g t^2$.
+6. **Tiempo de vuelo (sale y llega a la misma altura).** Pongo $y = 0$: $t\,(v_0\sin\theta - \tfrac12 g t) = 0$. La solución $t = 0$ es la salida; la otra es la llegada:
+$$t_v = \frac{2v_0\sin\theta}{g}$$
+7. **Alcance.** $R = v_x \cdot t_v = v_0\cos\theta \cdot \dfrac{2v_0\sin\theta}{g} = \dfrac{v_0^2\sin2\theta}{g}$, usando $2\sin\theta\cos\theta = \sin2\theta$. Es máximo cuando $\sin2\theta = 1$, o sea a $45°$.
+8. **Altura máxima.** Arriba de todo $v_y = 0$. Con la fórmula sin tiempo en $y$: $0 = (v_0\sin\theta)^2 - 2gH$, así que $H = \dfrac{v_0^2\sin^2\theta}{2g}$.
+9. **Trayectoria $y(x)$.** Despejo $t = x/(v_0\cos\theta)$ de la ecuación de $x$ y lo meto en la de $y$. Sirve cuando la incógnita es el ángulo.
+
 **Ejemplo resuelto — D22-1.** Un proyectil sale desde una plataforma de $h = 4{,}9$ m con $v_0 = 19{,}6$ m/s a $60°$. ¿Con qué ángulo llega al suelo?
 1. Componentes iniciales: $v_x = 19{,}6\cos60° = 9{,}8$ m/s, que no cambia nunca. $v_{y0} = 19{,}6\sin60° = 16{,}97$ m/s.
 2. No hace falta el tiempo. Usar $v_y^2 = v_{y0}^2 + 2a\Delta y$ con $\Delta y = -4{,}9$ y $a = -9{,}8$: $v_y^2 = 288 + 96 = 384 \Rightarrow v_y = -19{,}6$ m/s (baja).
@@ -113,6 +133,20 @@ $$v^2 = v_0^2 + 2a\,\Delta x \qquad \text{alcance máximo en } 45°:\ R_{max} = 
 - En vectores: $\vec v_{yo/andén} = \vec v_{yo/tren} + \vec v_{tren/andén}$. Los subíndices se encadenan como fichas de dominó: el del medio se cancela.
 - MCU: algo que gira con rapidez constante igual acelera, porque la dirección de $\vec v$ cambia. Esa aceleración apunta al centro y vale $v^2/R$.
 
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Las posiciones se suman.** Dónde estoy yo respecto al andén = dónde está el tren respecto al andén + dónde estoy yo dentro del tren:
+$$\vec r_{yo/andén} = \vec r_{yo/tren} + \vec r_{tren/andén}$$
+2. **Las velocidades también se suman.** Derivo las dos partes respecto al tiempo (la velocidad es "cuánto cambia la posición"):
+$$\vec v_{yo/andén} = \vec v_{yo/tren} + \vec v_{tren/andén}$$
+3. **"Cómo ve A a B".** Si T es el suelo, $\vec v_B = \vec v_{B/A} + \vec v_A$. Despejando, $\vec v_{B/A} = \vec v_B - \vec v_A$: lo que ve A es la velocidad de B **menos la suya**.
+4. **MCU, $v = \omega R$.** Si giro un ángulo $\theta$ (en radianes) sobre un círculo de radio $R$, recorro un arco $s = R\theta$. Derivando, $v = R\omega$. Por eso hay que trabajar en radianes.
+5. **MCU, $a_c = v^2/R$.**
+   - El vector velocidad tiene módulo fijo $v$ pero **gira** junto con el cuerpo, a la misma $\omega$.
+   - Así como un vector posición de largo $R$ que gira produce una velocidad $\omega R$, un vector velocidad de largo $v$ que gira produce una aceleración $\omega v$.
+   - Entonces $a_c = \omega v = \dfrac{v^2}{R} = \omega^2 R$.
+   - Apunta **hacia el centro**: es lo que dobla la trayectoria.
+
 **Ejemplo resuelto — F26-2.** Un barco va a $\vec v_{B/O} = (-2{,}5;\,-1{,}0)$ respecto a la orilla. Un pasajero ve una rama a $\vec v_{R/B} = (-0{,}5;\,0{,}3)$. ¿Velocidad del agua?
 1. La rama flota, así que su velocidad es la del agua: $\vec v_{A/O} = \vec v_{R/O}$.
 2. Encadenar: $\vec v_{R/O} = \vec v_{R/B} + \vec v_{B/O} = (-0{,}5 - 2{,}5;\ 0{,}3 - 1{,}0) = (-3{,}0;\,-0{,}7)$. Respuesta **e** ✔.
@@ -146,6 +180,22 @@ $$\text{Circular no uniforme:}\ a_t = \frac{dv}{dt} = \alpha R,\quad |\vec a| = 
   - rozamiento, que es paralelo a la superficie y se opone al deslizamiento.
 - **Rozamiento.** Si desliza, vale exactamente $\mu_k N$. Si está quieto, vale "lo que haga falta" hasta un tope de $\mu_s N$.
 - **Ejes.** En un plano inclinado conviene poner un eje a lo largo del plano y otro perpendicular. Así la aceleración tiene una sola componente.
+
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **$\sum F = ma$.** Las fuerzas son lo que cambia la velocidad; la masa es cuánto le cuesta cambiar. Si no hay aceleración en una dirección, las fuerzas en esa dirección suman cero.
+2. **Descomponer el peso en un plano inclinado.** El ángulo entre el peso (vertical) y la perpendicular al plano es el mismo $\theta$ del plano. Por eso:
+   - a lo largo del plano, hacia abajo: $mg\sin\theta$;
+   - contra el plano: $mg\cos\theta$.
+   Truco para no confundirte: si $\theta = 0$ (plano horizontal) no hay componente a lo largo, y $\sin0 = 0$ ✔.
+3. **La normal.** Perpendicular al plano no hay movimiento, así que $N - mg\cos\theta = 0$ y $N = mg\cos\theta$. Si otra fuerza empuja contra el plano, se suma (por eso "la normal vale lo que haga falta").
+4. **Plano liso.** La única fuerza a lo largo del plano es $mg\sin\theta = ma$, así que $a = g\sin\theta$.
+5. **Plano rugoso, bajando.** Se suma el rozamiento hacia arriba, $\mu N = \mu mg\cos\theta$:
+$$mg\sin\theta - \mu mg\cos\theta = ma \;\Rightarrow\; a = g(\sin\theta - \mu\cos\theta)$$
+   **Baja a velocidad constante** ($a = 0$): $\sin\theta = \mu\cos\theta$, o sea $\mu = \tan\theta$.
+6. **Vínculo de cuerdas.** El largo total de la cuerda no cambia. Si lo escribo como suma de tramos, por ejemplo $x_1 + 2x_2 = \text{cte}$ (el bloque 2 cuelga de una polea móvil con 2 tramos), y derivo dos veces: $a_1 + 2a_2 = 0$.
+7. **Polea sin masa: la misma $T$ en toda la cuerda.** Si la polea no tiene masa, cualquier diferencia de tensión la haría girar con aceleración infinita, así que las tensiones son iguales. Un cuerpo del que tiran $k$ tramos recibe $kT$.
+8. **Acción y reacción.** Si A empuja a B, B empuja a A con la misma fuerza en sentido contrario. En bloques apilados, el rozamiento entre ellos aparece en los dos diagramas, con sentidos opuestos.
 
 **Ejemplo resuelto — D18-4.** Un bloque sube un plano de $45°$ empujado por una fuerza **horizontal** $F = 3mg$, con $a = g/\sqrt2$. ¿Cuánto vale $\mu_k$?
 1. Ejes: $x$ a lo largo del plano (hacia arriba), $y$ perpendicular al plano.
@@ -192,6 +242,17 @@ $$\text{Rugoso, bajando:}\ a = g(\sin\theta - \mu\cos\theta) \qquad \text{subien
 ## 5. Dinámica circular (T5) ★
 
 **La idea:** no existe una "fuerza centrípeta" aparte. Es el nombre que se le da a la **suma** de las fuerzas reales (tensión, normal, rozamiento) en la dirección del centro, y esa suma tiene que valer $m\omega^2 r$. En la dirección vertical, si la altura no cambia, las fuerzas se compensan.
+
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Para girar hace falta una fuerza neta hacia el centro.** En §3 vimos que el MCU tiene $a_c = \omega^2 r$ hacia el centro. Con Newton, $\sum F_{radial} = m\omega^2 r = mv^2/r$.
+2. **Péndulo cónico** (masa colgada de un hilo de largo $L$ que gira formando un ángulo $\theta$ con la vertical):
+   - vertical (no sube ni baja): $T\cos\theta = mg$;
+   - radial (hacia el centro): $T\sin\theta = m\omega^2 r$, con $r = L\sin\theta$.
+   - De la radial: $T\sin\theta = m\omega^2 L\sin\theta$, así que $T = m\omega^2 L$. Lo meto en la vertical: $m\omega^2 L\cos\theta = mg$, de donde
+$$\omega^2 = \frac{g}{L\cos\theta}$$
+   Dividiendo radial entre vertical sale la otra forma: $\tan\theta = \omega^2 r/g$.
+3. **Plataforma que gira.** Lo único que empuja al objeto hacia el centro es el rozamiento estático, que llega como mucho a $\mu_s mg$. No desliza si $m\omega^2 r \le \mu_s mg$, o sea $\omega^2 r \le \mu_s g$.
 
 **Ejemplo resuelto — F19-1.** Un brazo de $a = 10$ cm con una cuerda de $L = 20$ cm gira de modo que la cuerda forma $30°$ con la vertical. ¿Cuántas rpm?
 1. Radio del círculo: $r = a + L\sin30° = 0{,}10 + 0{,}10 = 0{,}20$ m.
@@ -330,6 +391,31 @@ $$\text{Péndulo balístico:}\ v = \frac{m+M}{m}\sqrt{2gh}$$
   - Con Steiner se cambia de eje: $I_O = I_{cm} + Md^2$.
   - Los momentos se suman y se restan como las masas, siempre que estén calculados respecto al **mismo eje**.
 
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Rodar sin deslizar: $v_{cm} = \omega R$.** Pintá el borde de una rueda y hacela rodar sin patinar. En una vuelta deja en el piso una marca igual a su perímetro, $2\pi R$. Si la vuelta tarda $T$:
+$$v_{cm} = \frac{2\pi R}{T} = \omega R \qquad (\omega = 2\pi/T)$$
+   Si la velocidad cambia, derivando: $a_{cm} = \alpha R$.
+2. **Velocidad de cada punto de la rueda** = la del centro (todos avanzan) + la del giro ($\omega R$, tangente):
+   - **abajo**, el giro va hacia atrás: $v_{cm} - \omega R = 0$. El punto de contacto está quieto, y eso es justamente "no desliza";
+   - **arriba**, el giro va hacia adelante: $v_{cm} + \omega R = 2v_{cm}$.
+3. **El momento de inercia $I = \sum m_i r_i^2$.** Sale de la energía de un cuerpo que gira:
+   - cada pedacito a distancia $r_i$ del eje va a $v_i = \omega r_i$;
+   - la energía cinética total es $K = \sum \tfrac12 m_i \omega^2 r_i^2 = \tfrac12\left(\sum m_i r_i^2\right)\omega^2$;
+   - el paréntesis es $I$. Comparalo con $K = \tfrac12 m v^2$: **$I$ hace el papel de la masa** en la rotación.
+   - Va con $r^2$: la masa lejos del eje "cuesta" mucho más que la masa cerca.
+4. **La tabla de momentos de inercia, entendida:**
+   - **aro**: toda la masa está a distancia $R$, así que $I = MR^2$ (el máximo posible para ese radio);
+   - **disco**: la masa está repartida entre 0 y $R$, así que es menos: $\tfrac12 MR^2$;
+   - **esfera**: todavía más masa cerca del eje: $\tfrac25 MR^2$;
+   - **barra por el centro**: $\tfrac1{12}ML^2$. **Por un extremo**: con Steiner (punto 5), $\tfrac1{12}ML^2 + M(L/2)^2 = \tfrac13 ML^2$.
+   - $\beta = I/MR^2$ mide "qué tan lejos está la masa": aro 1, disco ½, esfera ⅖.
+5. **Steiner: $I_O = I_{cm} + Md^2$.** Girar alrededor de un punto $O$ que no es el CM es hacer dos cosas a la vez:
+   - el CM da vueltas alrededor de $O$ a distancia $d$, como una masa puntual: aporta $Md^2$;
+   - el cuerpo gira alrededor de su propio CM: aporta $I_{cm}$.
+   Por eso $I_{cm}$ es el **mínimo**: cualquier otro eje suma $Md^2$.
+6. **Correa o engranajes: $\omega_1 R_1 = \omega_2 R_2$.** La correa no patina, así que se mueve a la misma velocidad que el borde de cada rueda: $v = \omega_1 R_1 = \omega_2 R_2$. La rueda chica gira más rápido.
+
 **Ejemplo resuelto — J16-1.** Un disco de radio $R$ tiene un agujero de radio $R/2$ cuyo borde pasa por el centro, así que el centro del agujero está a $R/2$. ¿Cuánto vale $I$ respecto al centro del disco?
 1. Disco entero: $M = \sigma\pi R^2$, $I_1 = \tfrac12\sigma\pi R^4$.
 2. Pedazo que falta: $m = \sigma\pi R^2/4$. Su $I$ respecto al centro del disco sale por Steiner: $\tfrac12 m(R/2)^2 + m(R/2)^2 = \tfrac38 mR^2 = \tfrac{3}{32}\sigma\pi R^4$.
@@ -364,6 +450,44 @@ $$\textbf{Steiner: } I_O = I_{cm} + Md^2 \qquad \text{correa: } \omega_1R_1 = \o
 - Si rueda sin deslizar, las dos leyes quedan atadas por $a = \alpha R$.
 - **El rozamiento estático en rodadura es una incógnita más.** No vale $\mu N$: vale lo que haga falta para que se cumpla $a = \alpha R$. Recién al final se compara con $\mu_s N$ para saber si de verdad rueda.
 - **Receta universal:** 3 ecuaciones (fuerza, torque, vínculo) para 3 incógnitas ($a$, $\alpha$, $f$). Si hay bloques, se agregan más ecuaciones $F = ma$ y vínculos de cuerda.
+
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Torque = fuerza × brazo.** Pensá en abrir una puerta:
+   - si empujás lejos de las bisagras, cuesta poco;
+   - si empujás al lado de las bisagras, cuesta mucho;
+   - si empujás apuntando hacia las bisagras, no gira.
+   Lo que importa es la fuerza multiplicada por el **brazo**: la distancia perpendicular del eje a la recta de la fuerza. En fórmula, $\tau = rF\sin\phi$. Una fuerza que pasa por el eje tiene brazo 0 y no hace torque.
+2. **$\tau = I\alpha$ sale de $F = ma$.**
+   - Tomo un pedacito de masa $m$ a distancia $r$ del eje y le aplico una fuerza tangente $F$.
+   - Newton: $F = m\,a_t = m\,r\alpha$ (por §9, $a_t = \alpha r$).
+   - Multiplico por $r$: $Fr = (mr^2)\,\alpha$, o sea $\tau = (mr^2)\alpha$.
+   - Sumo sobre todos los pedacitos. Las fuerzas internas vienen de a pares opuestos y se cancelan. Queda $\sum\tau_{ext} = \left(\sum mr^2\right)\alpha = I\alpha$.
+3. **Dos leyes a la vez.** Un rígido libre (que rueda, por ejemplo) cumple:
+   - $\sum F = Ma_{cm}$: el CM se mueve como si toda la masa estuviera ahí y todas las fuerzas externas actuaran sobre él;
+   - $\sum\tau_{cm} = I_{cm}\alpha$: el giro alrededor del CM.
+   Si rueda sin deslizar, se agrega el vínculo $a = \alpha R$ de §9.
+4. **Rodar bajando un plano: $a = \dfrac{g\sin\theta}{1+\beta}$.** Con $I = \beta MR^2$ y $f$ hacia arriba del plano:
+   - fuerza: $Mg\sin\theta - f = Ma$;
+   - torque: el peso y la normal pasan por el centro (o apuntan a él), solo $f$ hace torque: $fR = \beta MR^2 \cdot \dfrac aR$, así que $f = \beta Ma$;
+   - sumo: $Mg\sin\theta = Ma + \beta Ma = (1+\beta)Ma$.
+   **Lectura:** es como un plano liso ($a = g\sin\theta$), pero con la masa "agrandada" a $(1+\beta)M$: parte del esfuerzo se va en hacerlo girar.
+5. **Rozamiento y $\mu$ mínimo.** De $f = \beta Ma$: $f = \dfrac{\beta}{1+\beta}Mg\sin\theta$. Rueda si $f \le \mu N = \mu Mg\cos\theta$, así que $\mu \ge \dfrac{\beta}{1+\beta}\tan\theta$.
+6. **Fuerza $F$ horizontal a altura $h$ sobre el centro** (con $f$ supuesto hacia adelante):
+   - fuerza: $F + f = Ma$;
+   - torque: $Fh - fR = \beta MR^2\cdot\dfrac aR$, o sea $F\dfrac hR - f = \beta Ma$;
+   - sumo (se va $f$): $F\left(1 + \dfrac hR\right) = (1+\beta)Ma$, de donde $a = \dfrac{F(1 + h/R)}{M(1+\beta)}$.
+   - **¿Cuándo $f = 0$?** Si $F$ sola ya hace rodar justo: $F = Ma$ y $Fh = \beta MR\,a$. Dividiendo, $h = \beta R$.
+7. **Yo-yo** (cuerda enrollada, extremo fijo arriba, el yo-yo cae girando):
+   - fuerza: $Mg - T = Ma$;
+   - torque: $TR = \beta MR^2\cdot\dfrac aR$, así que $T = \beta Ma$;
+   - sumo: $Mg = (1+\beta)Ma$, de donde $a = \dfrac{g}{1+\beta}$. Es la misma estructura que el plano, con $\sin\theta = 1$.
+8. **Polea con masa: $(T_1 - T_2)R = I\alpha$.** Las dos tensiones tiran del borde en sentidos opuestos, así que el torque neto es la diferencia × $R$. Si la polea no tiene masa ($I = 0$), $T_1 = T_2$: por eso en §4 la tensión era la misma. Un truco útil: la polea se comporta como una masa extra $I/R^2$ en la cuerda.
+9. **Paso de deslizar a rodar** (se lanza deslizando sin girar sobre un piso con rozamiento cinético $\mu$):
+   - el rozamiento frena al CM: $a = -\mu g$, así que $v = v_0 - \mu g\,t$;
+   - y lo hace girar: $\alpha = \dfrac{fR}{I} = \dfrac{\mu MgR}{\beta MR^2} = \dfrac{\mu g}{\beta R}$, así que $\omega R = \dfrac{\mu g}{\beta}\,t$;
+   - empieza a rodar cuando $v = \omega R$: $v_0 - \mu g t = \dfrac{\mu g}{\beta}t$, o sea $t = \dfrac{\beta\,v_0}{(1+\beta)\mu g}$;
+   - velocidad final: $v_f = v_0 - \mu g\,t = v_0 - \dfrac{\beta v_0}{1+\beta} = \dfrac{v_0}{1+\beta}$.
 
 **Ejemplo resuelto — D22-6.** Una esfera maciza de $M = 5$ kg rueda sin deslizar. Una fuerza horizontal $F = 10$ N actúa a $h = R/2$ por encima del centro. ¿Cuánto vale $a_{cm}$?
 1. Incógnitas: $a$, $\alpha$, $f$. Se supone $f$ hacia adelante.
@@ -430,6 +554,24 @@ $$\tau = rF\sin\phi = F \times \text{brazo} \qquad \text{rodadura: } a = \alpha 
 - **Si nada externo hace torque, $L$ no cambia.** Por eso la patinadora gira más rápido cuando cierra los brazos: baja $I$ y sube $\omega$.
 - Se usa como $\vec p$ en los choques: comparar **antes** y **después**. Con eje fijo, se toma $L$ **respecto al eje**, porque la fuerza del eje no hace torque ahí.
 
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **$L = I\omega$ es el "$p = mv$" de la rotación.** Se cambia $m$ por $I$ y $v$ por $\omega$ (la misma tabla de traducción de §10).
+2. **Partícula: $L = m\,v\,d_\perp$.** Así como el torque es fuerza × brazo, el momento angular es "cantidad de movimiento × brazo": $p = mv$ por la distancia perpendicular del punto a la recta por donde va. Una partícula que va directo hacia el punto tiene $L = 0$.
+3. **$\tau = dL/dt$, y por qué $L$ se conserva.**
+   - De §10: $\tau = I\alpha = I\dfrac{d\omega}{dt} = \dfrac{d(I\omega)}{dt} = \dfrac{dL}{dt}$. Es el "$F = dp/dt$" de la rotación.
+   - Si el torque **externo** es 0, $L$ no cambia: $L_{antes} = L_{después}$.
+   - Las fuerzas **internas** (una persona que empuja el disco y el disco que la empuja a ella) son iguales, opuestas y con el mismo brazo: sus torques se cancelan. Por eso la persona puede moverse sobre el disco y $L$ total igual se conserva.
+4. **Patinadora.** $I_1\omega_1 = I_2\omega_2$. Si cierra los brazos baja $I$, así que sube $\omega$.
+5. **Dos discos que se acoplan.** $L$ antes = $L$ después: $I_1\omega_1 + I_2\omega_2 = (I_1 + I_2)\,\omega_f$. Es un "choque plástico" de rotación: se pierde energía.
+6. **Partícula que choca con una barra pivotada en $O$.**
+   - **¿Por qué se conserva $L_O$ y no $p$?** Durante el choque el pivote empuja (es una fuerza externa, así que $p$ cambia), pero esa fuerza pasa por $O$: brazo 0, torque 0 respecto a $O$. Entonces $L_O$ se conserva.
+   - Antes: solo se mueve la partícula, $L = mvd$. Después, si se pega: todo gira junto, $L = (I_O + md^2)\,\omega$.
+   - Se igualan: $mvd = (I_O + md^2)\,\omega$.
+7. **Después del choque la barra sube.** Ahora la gravedad hace torque y $L$ ya no se conserva, pero la energía sí: la cinética de rotación se convierte en potencial, $\tfrac12 I_O\omega^2 = Mg\,\Delta h_{cm}$.
+8. **Persona que camina hacia el centro: la energía sube.** $K = \tfrac12 I\omega^2 = \dfrac{L^2}{2I}$. Con $L$ fijo, si $I$ baja, $K$ sube: $\dfrac{K_f}{K_i} = \dfrac{I_i}{I_f}$. La energía extra la pone la persona al caminar.
+9. **Atajo de "deslizar a rodar" (§10).** El rozamiento actúa en el punto de contacto, así que no hace torque respecto a ese punto. Entonces se conserva $L$ respecto al contacto: $Mv_0R + I\omega_0 = (MR^2 + I)\,\omega_f$.
+
 **Ejemplo resuelto — D25-9.** Un carrusel (disco, $M = 150$ kg, $R = 2$ m) gira a $\omega_0 = 0{,}5$ rad/s con un conejo de $5$ kg en el borde. El conejo salta tangencialmente y queda con $v = 2{,}5$ m/s **respecto al suelo**. ¿Cuánto vale $\omega_f$?
 1. $I_{disco} = \tfrac12\cdot150\cdot4 = 300$ kg m². El conejo en el borde aporta $mR^2 = 20$.
 2. Antes: $L = (300 + 20)\cdot0{,}5 = 160$.
@@ -485,6 +627,22 @@ $$\text{Elástico contra una barra pivotada: conservar } L_O \text{ y } K \ (\te
   - deslizar: $f = \mu_s N$;
   - volcar o separarse de un apoyo: la normal de ese apoyo se hace cero.
 
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Equilibrio = §10 con todo quieto.** Si no se traslada, $a = 0$, así que $\sum F = Ma = 0$. Si no gira, $\alpha = 0$, así que $\sum\tau = I\alpha = 0$. No hay nada nuevo: son las mismas dos leyes igualadas a cero.
+2. **¿Por qué puedo tomar torques respecto a cualquier punto?** Si $\sum F = 0$, el torque total da lo mismo respecto a cualquier punto (cambiar de punto suma $\vec d\times\sum\vec F = 0$). Entonces elijo el punto que más me convenga: **donde hay más incógnitas**, porque las fuerzas que pasan por ahí no aparecen (brazo 0).
+3. **"A punto de" = una fuerza llega a su límite.**
+   - Deslizar: el rozamiento llega a su tope, $f = \mu_s N$.
+   - Volcar o despegarse de un apoyo: ese apoyo deja de empujar, su $N = 0$.
+4. **Tabla que sobresale de la mesa.** Cuando está por caer, toda la normal se concentra en el borde de la mesa. Tomo torques respecto al borde: la normal no aparece y solo queda el peso. Si el peso cae del lado de la mesa, la tabla se queda; si cae afuera, gira y cae. El límite es **CM justo sobre el borde**.
+5. **Disco que sube un escalón de altura $h$** (fuerza $F$ horizontal en el centro):
+   - justo al despegar, el piso no empuja: $N_{piso} = 0$;
+   - quedan $F$, el peso y la reacción de la esquina. Tomo torques respecto a la esquina, así que esa reacción no aparece;
+   - brazo de $F$ (horizontal): la distancia vertical de la esquina al centro, $R - h$;
+   - brazo del peso (vertical): la distancia horizontal de la esquina al centro. Por Pitágoras, $\sqrt{R^2 - (R-h)^2} = \sqrt{2Rh - h^2}$;
+   - $F(R - h) = Mg\sqrt{2Rh - h^2}$.
+6. **Vuelco de un bloque.** Un bloque vuelca cuando la vertical que pasa por su CM se sale de la base de apoyo. Antes de eso, la normal se puede correr para compensar; después ya no hay dónde ponerla.
+
 **Ejemplo resuelto — D24-7.** Una tabla de largo $L$ está hecha de dos trozos de $L/2$ con $m_1 = 2m_2$, apoyada sobre una mesa. ¿Cuánto tiene que estar apoyado, como mínimo, desde el borde izquierdo del trozo 1?
 1. Mientras el CM esté sobre la mesa, la tabla no vuelca. En el límite, la normal se va toda al borde de la mesa.
 2. CM desde el borde izquierdo: $x_{cm} = \dfrac{2m\cdot\tfrac L4 + m\cdot\tfrac{3L}4}{3m} = \dfrac{5L}{12}$.
@@ -526,6 +684,38 @@ $$\sum\vec F = 0 \qquad \sum\tau_P = 0 \ \text{respecto a cualquier punto } P$$
   1. Newton o torque, que da directamente $-\omega^2 q$.
   2. Energía: $\omega^2 = k_{ef}/m_{ef}$, donde $k_{ef}$ es "la rigidez" y $m_{ef}$ "la inercia" del movimiento.
 - Para "pequeñas oscilaciones" se usa $\sin\theta \approx \theta$.
+
+**De dónde salen las fórmulas (paso a paso)**
+
+1. **Por qué sale un seno.** Resorte: $F = -kx$. Newton: $ma = -kx$, así que
+$$a = -\frac km\,x$$
+   Necesito una función cuya segunda derivada sea ella misma con signo menos (por una constante). Eso es el coseno.
+2. **Probar con $x = A\cos(\omega t + \phi)$:**
+   - $v = \dot x = -A\omega\sin(\omega t + \phi)$;
+   - $a = \ddot x = -A\omega^2\cos(\omega t + \phi) = -\omega^2 x$.
+   Comparando con el paso 1: $\omega^2 = k/m$. **Todo el tema es llegar a "$\ddot q = -(\text{algo})\,q$" y leer $\omega^2 = \text{algo}$.**
+3. **Período.** El coseno se repite cuando $\omega t$ avanza $2\pi$, así que $T = 2\pi/\omega$ y $f = 1/T$.
+4. **Máximos.** El seno vale como mucho 1, así que $v_{max} = A\omega$ (pasa por el centro) y $a_{max} = A\omega^2$ (en los extremos).
+5. **Amplitud y fase desde $x_0$, $v_0$.** En $t = 0$: $x_0 = A\cos\phi$ y $v_0/\omega = -A\sin\phi$.
+   - Elevo al cuadrado y sumo ($\cos^2 + \sin^2 = 1$): $A = \sqrt{x_0^2 + (v_0/\omega)^2}$.
+   - Divido: $\tan\phi = -\dfrac{v_0}{\omega x_0}$. El signo de $v_0$ decide el cuadrante.
+6. **Energía.** $E = \tfrac12 mv^2 + \tfrac12 kx^2$ es constante. En el extremo $v = 0$, así que $E = \tfrac12 kA^2$.
+7. **Método por energía (el más cómodo).** Si la energía de cualquier sistema queda con la forma
+$$E = \tfrac12\,m_{ef}\,\dot q^2 + \tfrac12\,k_{ef}\,q^2,$$
+   es "igual" a un masa-resorte, así que $\omega^2 = k_{ef}/m_{ef}$. Lo que multiplica a la velocidad² es la inercia; lo que multiplica a la posición² es la rigidez.
+8. **Péndulo simple.** Torque del peso respecto al punto de cuelgue: $-mgL\sin\theta$. Con $\tau = I\alpha$ e $I = mL^2$: $mL^2\ddot\theta = -mgL\sin\theta$. Para ángulos chicos, $\sin\theta\approx\theta$: $\ddot\theta = -\dfrac gL\theta$, así que $\omega^2 = g/L$.
+9. **Péndulo físico** (cualquier cuerpo colgado de $O$, con el CM a distancia $d$): igual que el simple, cambiando $mL$ por $Md$ y $mL^2$ por $I_O$:
+$$I_O\ddot\theta = -Mgd\,\theta \;\Rightarrow\; \omega^2 = \frac{Mgd}{I_O}$$
+   **Ejemplo:** barra colgada de un extremo: $d = L/2$ e $I_O = \tfrac13 ML^2$, así que $\omega^2 = \dfrac{MgL/2}{ML^2/3} = \dfrac{3g}{2L}$.
+10. **Resortes en paralelo y en serie.**
+   - **Paralelo:** los dos se estiran lo mismo y sus fuerzas se suman: $k_1x + k_2x$, así que $k_{ef} = k_1 + k_2$.
+   - **Serie:** los dos hacen la misma fuerza y los estiramientos se suman: $x = F/k_1 + F/k_2$, así que $\dfrac1{k_{ef}} = \dfrac1{k_1} + \dfrac1{k_2}$.
+11. **Disco que rueda con un resorte en el centro** (método de energía):
+   - cinética: traslación + rotación, $\tfrac12 Mv^2 + \tfrac12 I\omega^2 = \tfrac12 Mv^2 + \tfrac12\beta Mv^2 = \tfrac12 M(1+\beta)\,v^2$, así que $m_{ef} = M(1+\beta)$;
+   - potencial: $\tfrac12 kx^2$, así que $k_{ef} = k$;
+   - $\omega^2 = \dfrac{k}{M(1+\beta)}$. Para el disco ($\beta = \tfrac12$): $\dfrac{2k}{3M}$.
+   - **Resorte en el punto de arriba:** ese punto se mueve el doble que el centro (§9), así que el resorte se estira $2x$: $\tfrac12 k(2x)^2 = \tfrac12(4k)x^2$. Entonces $k_{ef} = 4k$ y $\omega^2 = \dfrac{4k}{\tfrac32 M} = \dfrac{8k}{3M}$.
+12. **No deslizar durante el MAS** (bloque sobre una plataforma que oscila). El rozamiento es lo único que acelera al bloque, y lo más que tiene que hacer es $m\,a_{max} = m\omega^2 A$. Como el tope es $\mu_s mg$: $\mu_s \ge \dfrac{\omega^2 A}{g}$.
 
 **Ejemplo resuelto 1 — D25-8.** Masa-resorte con $m = 0{,}5$ kg y $k = 50$ N/m. En $t = 0$: $x = 0$, $v = -1$ m/s. Piden $\omega$, $A$ y $\phi$.
 1. $\omega = \sqrt{k/m} = 10$ rad/s.
